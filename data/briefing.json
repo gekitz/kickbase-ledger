@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "run": "2026-11-29T02:49Z",
+ "run": "2026-11-29T04:53Z",
  "league": "Bundesliga 26/27",
  "manager": "Georg",
  "matchday": {
@@ -14,8 +14,8 @@
   "balance": 376096,
   "floor": -50118843,
   "spending_power": 50494939,
-  "hours_to_lock": 136.68,
-  "exposure": "No leverage is open and no offer is outstanding. The balance is positive and every flip call in the ledger still shows no offer placed against it, which remains the standing execution gap: the ledger has measured that buy calls do get executed and flip calls never do, and the question of which bid rule governs a flip is still sitting with Georg unanswered. Any flip opened tonight would run the balance negative, but the matchday does not lock for well over five days, and the tick that pays for the trade lands tonight, so there is a wide margin to unwind to a non-negative balance and eleven players well before the lock. That risk is not live in this run.",
+  "hours_to_lock": 134.6,
+  "exposure": "None. The balance is positive, no leveraged position is open, and no offer is live — every call this ledger carries sits at zero offers placed. The sale recommended here raises cash rather than spending it, so it opens no exposure of its own. The only risk it creates is thinness: at the roster minimum there is no cover, so a replacement should land before the lock if anyone picks up a knock.",
   "must_restore_by": "2026-12-04T19:30:00Z"
  },
  "counts": {
@@ -43,7 +43,7 @@
    "5-2-3 (needs 3 ATT)"
   ]
  },
- "binding_gap": "There is no binding gap. The squad fills a legal formation with a man to spare and sits comfortably clear of the under-eleven penalty. The real constraint is the opposite one: a large amount of spending power is sitting idle against a market that is offering no points upgrade, which is precisely the situation the flip mechanism exists to use.",
+ "binding_gap": "There is no positional hole. Every legal shape the squad can fill is fillable, and the five-defender arrangement is already the best use of the bodies owned. What binds is cash: the balance is small enough to buy nothing at all, which is why the only upgrade worth having is unreachable and why freeing the dead slot comes before anything else. The gap is at the bottom of the eleven, where the weakest fielded midfielder sets the bar every candidate has to clear.",
  "surplus": "",
  "run_kind": "scheduled",
  "cash_ceiling_before_md1": 50494939,
@@ -51,10 +51,10 @@
  "bonuses_left": null,
  "ledger_doc": "D1 kickbase-ledger (events / calls / blocks)",
  "board": {
-  "listings": 23,
+  "listings": 20,
   "cheapest": 500000,
   "cheapest_slot_filling": 500000,
-  "expiring_within_2h": 4
+  "expiring_within_2h": 3
  },
  "squad": [
   {
@@ -158,7 +158,7 @@
    "tag": "keep"
   },
   {
-   "name": "Doan",
+   "name": "Dōan",
    "pos": "MID",
    "club": "4",
    "mv": 12144838,
@@ -179,21 +179,40 @@
   }
  ],
  "verdict": {
-  "action": "none",
-  "headline": "Quiet run.",
-  "headline_short": "Quiet run.",
-  "detail": "Quiet run. No sell, no points buy, nothing newly injured, no leverage open. The only live edge is the flip slate the 00:45Z run already logged, and both of its legs re-measured intact this run. Tapsoba is the single best action on the board; Wimmer is the only one with a deadline inside two hours."
+  "action": "act",
+  "headline": "Sell Tanaka back to the board before tonight's tick.",
+  "headline_short": "Sell Tanaka back to the board before tonight's tick.",
+  "detail": "Sell Tanaka back to the board before tonight's tick. He is the unplaced twelfth man, so the sale leaves the fielded eleven untouched, and he is flagged falling against a measured per-tick decline with five ticks left before the MD12 lock. It is the only move on the board that is certain, costs nothing in points, and turns a dead roster slot into the purchasing power Georg currently does not have. Everything else this run is either unfundable or a coin-toss."
  },
  "sell": {
-  "recommendation": "none",
-  "reason": "Nothing to sell. The Muheim sale that the ledger carried as a standing gate has settled and he is gone from the squad, which is why no SELL call is open any more. Every remaining player is either in the eleven or, in Tanaka's case, too cheap and too marginal to be worth the transaction. Selling anyone now would drop the squad to eleven with no replacement lined up, and the ledger's own rule is that a sale which breaks a fillable formation has to name the replacement that lands first.",
-  "standing": []
+  "recommendation": "act",
+  "reason": "Tanaka is the only sale. He starts every week for Schalke and scores nothing, his average sits well below the weakest fielded body, and the market has been marking him down for days. The sunk loss since purchase is large and is explicitly not a reason to hold for a recovery that the tick flag argues against. He is blocked afterwards so a later run cannot buy him back on the strength of a cheap value next to an ever-present starter record. Hold ter Horst despite the same falling flag — he is in the eleven and the points cost of selling him outweighs the tick bleed.",
+  "standing": [
+   {
+    "name": "Tanaka",
+    "pos": "MID",
+    "club": "8",
+    "mv": 5089592,
+    "ap": 42,
+    "why": "THE TOP MOVE THIS RUN AND IT COSTS ZERO FIELDED POINTS. Satoshi Tanaka (12297), MID, tid 8 SCHALKE (identity settled by Waaeq3q — not Ao Tanaka). He is the UNPLACED twelfth man: get_lineup carries no `lo` for him, the fielded eleven is 5-3-2 at 1057 ap, and he is not in it. Selling him to the Kickbase board at mv 5.089.592 therefore leaves the eleven at 1057 EXACTLY unchanged. THE CASE IS THE TICK, NOT THE POINTS: he is mvt 2 with tfhmvt -257.012 against this run's re-measured mvt-2 drift of -3,263% per tick (n=1282, tick-aligned at 21:00Z per W0av5rl), and there are FIVE ticks between now and the 2026-12-04T19:30Z MD12 lock. Held to the lock that is roughly -15%, about -765.000 of value destroyed on a body that cannot score a point for him. Per Wdm36ng the rule is sell mvt 2 BEFORE the tick, so the deadline is tonight's 21:00Z. SUNK COST, STATED SO NO LATER RUN RE-DERIVES IT: purchase price from mvgl is 5.089.592 - (-3.110.408) = 8.200.000, so he is -38% and still falling; that is a reason to stop the bleed, never a reason to hold for recovery. MERIT IS NOT THE OBJECTION AND NO LATER RUN MAY CITE THIS AS A FITNESS CALL: st 0, stl [], he is a confirmed ever-present Schalke starter (Waaeq3q), the Asian Cup leg of the old sell case is DEAD (Wimz72e — Asien-Cup 2027 postponed, available all Rueckrunde), and this run's dated sweep found no injury or suspension entry for him. He is sold because ap 42 on ph newest-first [-9, 3, 21, -24, 113] means he starts every week and scores nothing, and 42 is 35 points below the weakest fielded body (Doan 77). CONSEQUENCE, SAID PLAINLY: squad goes 12 -> 11, which is EXACTLY mgc 11, the Kickbase minimum read live from get_budget this run. That is legal and carries NO -100 penalty, but it removes all cover: a fresh injury before the lock leaves no replacement already owned. The counterweight is 134.75h of runway and cash rising 376.096 -> 5.465.688, which is itself the funding that makes any later points buy possible. Georg currently has NO spare cash at all (376.096), so this sale is the only lever that converts a dead roster slot into purchasing power.",
+    "tag": "sell"
+   }
+  ]
  },
  "buy": {
   "recommendation": "none",
-  "reason": "No points buy earns its price this run. The board's only genuine quality is Tietz at ap 110, but he is a striker and a manager ask at +5,90% over market value, and a third striker never reaches the pitch in 5-3-2 behind Gregoritsch on 124 and Guirassy on 126. Tapsoba at ap 90 would displace ter Horst on 87 for a marginal few points at a price near twenty-five million, which is a poor points trade even though it is the best flip on the board; the ledger is explicit that bid-at-market-value is a flip rule and must not be carried into a points buy. Nothing on the board beats Doan on 77 in midfield or Deman on 84 in defence by enough to matter. Knauff on 79 is the closest thing to an upgrade and the gap is noise.",
+  "reason": "Nothing clears the bar, and the reason is cash rather than price. Tietz is the one genuine points upgrade on the board: he would open a three-attacker shape and lift the eleven meaningfully, and the manager ask on him is actually below the measured clearing premium for his scoring band, so the premium is not the objection. The objection is the unwind. Buying him opens a deficit that only two bodies fall out of the eleven to cover, and they do not cover it; the next sale after that drops the squad below eleven and forfeits the matchday. Spending power permits the purchase and the roster does not permit the exit, and it is the exit that binds. Logged as an avoid with the reversal spelled out: it becomes fundable only after the Tanaka sale settles and is left unspent. Tapsoba would be a sixth defender displacing the fifth for a trivial gain at a very large price, and Knauff barely clears the weakest midfielder — neither is worth a slot.",
   "standing": [],
   "killed_this_run": [
+   {
+    "name": "Tietz",
+    "pos": "ATT",
+    "club": "18",
+    "ask": 25500000,
+    "mv": 24080032,
+    "premium_pct": 5.9,
+    "why": "UNFUNDABLE, NOT OVERPRICED — AND THE DISTINCTION IS THE WHOLE POINT, because a later run that reads \"avoid\" and assumes a premium objection will re-derive this wrongly. Phillip Tietz (2030), ATT, tid 18 MAINZ, MANAGER ask by PhiL95 at prc 25.500.000 against mv 24.080.032 = +5,90%. THE PREMIUM IS NOT THE OBJECTION AND SHOULD NOT BE QUOTED AS ONE: benchmarked against this run's re-measured ap90-129 cohort (board clears, point-in-time ap, n=165: mean premium +10,81%, only 25,5% clear at or below mv), a +5,90% ask on an ap-110 body is BELOW the cohort mean. On merit he is also the single best points addition available: ap 110 on p 1206, mvt 1 with tfhmvt +120.072, st 0. Adding him makes the squad 1GK/5DEF/4MID/3ATT, which opens 5-2-3 and fields Zentner + the five defenders + Petkov 92 and Wolf 86 + Guirassy 126, Gregoritsch 124 and Tietz 110 = 1090 ap against today's 5-3-2 at 1057. A genuine +33. THE ARITHMETIC THAT KILLS IT, SHOWN IN FULL SO NO RUN REPEATS THE WORK: cash is 376.096, so the purchase puts the balance at -25.123.904, and a NEGATIVE BALANCE AT MATCHDAY START SCORES ZERO FOR THE WHOLE MATCHDAY, so it must be unwound before 2026-12-04T19:30Z. After the buy, exactly TWO bodies fall out of the fielded eleven and are therefore free to sell: Doan (12.144.838) and Tanaka (5.089.592), together 17.234.430. That leaves -7.889.474 with the squad already down to ELEVEN, which is mgc, the live minimum. The next sale takes him to TEN and costs -100 for the matchday. There is no third zero-cost leg. SO THE BUY CANNOT BE UNWOUND, AND WHAT CONSTRAINS A BUY IS THE UNWIND, NEVER THE MERE EXISTENCE OF A DEFICIT (Hfbknqv). Spending power of 50.494.939 is NOT the binding constraint here and must not be cited as permission — the 33% floor allows the purchase, the roster does not allow the exit. NOTE FOR LATER RUNS: this is the same shape as the Katic finding (W1iiphv / Wm6lkq2 / W2ihtgk), and it has the same cure — the deficit is 7,89M, so if SELL S5loqjs (Tanaka, 5.089.592) fires FIRST and is NOT spent, the remaining gap narrows to 2,80M and a single further mvt-1 tick on the holdings could close it. REVERSE THIS AVOID if Tietz is still available at or below +6% AFTER the Tanaka sale has settled AND a dated Mainz XI at that time starts him — no starter check was run this time, because an unfundable buy does not earn one."
+   },
    {
     "name": "Tietz",
     "pos": "ATT",
@@ -292,26 +311,17 @@
     "mv": null,
     "premium_pct": null,
     "why": "DAVID BOUGHT HIM OVERNIGHT AND IMMEDIATELY RELISTED HIM AT A 68% MARK-UP — DO NOT CHASE. Settled 2026-11-23T01:05:51Z: David cleared Baku from the Kickbase board at 19.485.888 against mv 17.834.420, a +9,25% premium, and our standing 21.000.000 bid (+18,82%) lost despite being the higher number, which is logged in the calibration table as [missed]. He is now back on the market as a MANAGER ASK at 30.000.000 against mv 17.834.420 = +68,24%, the widest ask-over-mv this ledger has recorded from this seller. That is 4,9x the top of the measured manager-ask clearing band and far outside even the contested board cluster. Zwrwrpe already measured this exact seller behaviour: David asks far above mv, nobody pays, and he eventually dumps to the board at exactly mv (Bischof asked 25.000.000, instant-sold at 18.484.944). This entry sits alongside Aawzcip, which covers the same seller's Suzuki ask at 30.000.000 (+46,3% over mv 20.506.509) and Leweling at 20.000.000 (+36,1% over mv 14.699.321) — all three are the same pattern and none is a buy. If Baku is genuinely wanted later, wait for the board dump and bid at mv then; the MD10 case for him (ap 136, p 1087) is unchanged and is NOT what this AVOID disputes."
-   },
-   {
-    "name": "Leopold Querfeld",
-    "pos": "",
-    "club": null,
-    "ask": 5422105,
-    "mv": null,
-    "premium_pct": null,
-    "why": "THE ap-129-OFF-FEW-APPEARANCES TRAP, AND HE LOOKS LIKE THE BARGAIN OF THE BOARD UNTIL YOU DIVIDE. Union Berlin centre-back (tid 40), mv 5.422.105 on the Kickbase board, st 0, stl [], genuinely fit. A future run WILL be tempted: ap 129 for 5,4M is better points-per-euro than Baku at 17,7M, and he is a DEFENDER, so he appears to close the same binding gap for a third of the money. HE DOES NOT. tp is only 514 and ismc is 4 of smdc 10, so ap 129 is a per-APPEARANCE mean over four games; his per-MATCHDAY expectation is tp/smdc = 51,4, which is less than HALF Baku's 108,7 and barely above Tanaka's 47. WORSE, THE RECENT SHAPE IS EMPTY: ph newest-first reads [false, false, false, 82, false] — he has NOT appeared in the last three matchdays, including MD10 (Union 1-5 Leipzig, 21.11.2026), and smc is 3 starts in 10. He is a fourth-choice body who had one good game. SECONDARY FLAGS: mvt 2 with tfhmvt -163.839 and cv 6.500.000 against mv 5.422.105, so the market is marking him DOWN, which is consistent with the selection picture rather than with a bargain. His get_player dt is 2026-04-09 — LAST SEASON — so the profile row is stale and the ap figure is carrying old weight. This is exactly the trap the task prompt names: \"a high average off a few cameo minutes\". REVERSAL: only if ismc rises to within one of smdc, or two consecutive dated Bundesliga XIs actually START him, AND his tp/smdc figure then clears whichever defender he would displace. Fitness is NOT the objection and no run may cite this entry as one — he is st 0 and available."
    }
   ]
  },
  "movers": {
   "recommendation": "none",
   "window": "open",
-  "reason": "Six board rows qualify: a Kickbase listing with no manager behind it, asking exactly market value, flagged rising, and resolving before tonight's tick. Ranked the way the ledger insists rather than the way the task prompt says, by market value times drift times the measured probability a bid at exactly market value actually wins in that appearance-points cohort, Tapsoba leads clearly, then Moore, Burke, Honorat, Wimmer and Kemlein. Tapsoba leads despite having the worst win probability of the six, purely on size. Bid exactly market value on each and never raise; losing an auction costs nothing, while chasing one contested row into the high clearing band wipes out ten good flips. Onyedika and Knauff both resolve after tonight's tick, so they are deferred rather than dead: they re-base to tomorrow's market value and get judged again on their fresh flag. Two things have still not been settled and both bound how far this can be pushed: whether Kickbase caps squad size, which would cap how many flips can run at once, and the fact that the edge is measured in one league over one period and will decay if rivals crowd in. On that second point the news is good this run.",
+  "reason": "The window is wide open: the lock is days away and there is room for several ticks before it. The drift re-measured this run is identical to the previous run to three decimals, and the win-rate table by scoring band moved by barely a point in either direction, so there is still no sign of the edge decaying. Five board rows qualify and resolve before tonight's tick — Tapsoba, Moore, Burke, Honorat and Kemlein — with Honorat the time-critical one, and two more that resolve after it and should be re-judged on their refreshed flag rather than bid today. Ranked properly, by value times drift times the win probability for the scoring band, Tapsoba carries the largest expected gain but sits in the band where an exact-value bid loses four times in five; Burke and Kemlein sit in the only band where it reliably wins. The whole set fits inside spending power and inside the roster cap, and none of them would ever be fielded, so the eleven is never at risk. The honest finding this run is about execution, not price: a qualifying row expired overnight with no bid from anyone in the league, at a price the measurement says rises tonight. It was free and nobody took it. That is direct evidence that the standing stand-down, which was reasoned from contested auctions, does not describe the uncontested rows — and that the near-total miss record reflects bids never being placed rather than bids priced too low. The tie between bidding at value and bidding a percentile premium remains Georg's to break, and it should be broken differently for contested and uncontested rows.",
   "candidates": []
  },
  "fitness": {
-  "sweep": "No squad player carries a Kickbase injury flag and none picked up dated news this run. Guirassy is confirmed fit and back in the eleven, the ledger having reversed its earlier out call on the evidence that he played twenty-six minutes at Arsenal and trained fully before the weekend; whether he starts tonight against Schalke was left open by Kovac at the presser and no current info was found either way, which is moot because MD11 is already locked. The flip candidates were deliberately not starter-checked: fitness does not enter the daily market-value tick, and the transfer window has been shut since September, so the might-he-leave-the-league leg of the flip check is dead until January.",
+  "sweep": "Nothing newly wrong. No squad player appears on any dated injury or suspension list, and none carries a status flag. Guirassy is confirmed fit by three separate dated sources: he came through the thigh problem and returned to the squad, the coach called him an option for today's match, and the probable-lineup preview puts him back in the attack. A start is probable but not confirmed, and it resolves tonight when Dortmund play Leverkusen. For the other ten, the honest answer is no current info found — the league-wide injury table carries no publication date and must not be used to clear anyone on its own.",
   "all_clear": true,
   "newly_flagged": [],
   "caveat": "",
@@ -589,10 +599,10 @@
    "reversal": "He is a legitimate points buy on merit at the right price and must not be treated as damaged goods. Reverse and re-buy only if ALL THREE hold: (a) the ask is AT OR BELOW mv, since the instant board sale paid exactly mv; (b) his ap at that moment beats the defender he would actually displace, which after the Scheller buy means beating Scheller 90 or ter Horst 70, not the 64 that made him the sale; and (c) the purchase unwinds to a non-negative balance with at least 11 players before the then-current lock. Being cheap, being a confirmed starter, or being rising on mvt are each NOT reversal conditions on their own — all three were already true when he was sold."
   },
   {
-   "name": "Tanaka",
+   "name": "Satoshi Tanaka",
    "status": "12297",
-   "why": "Recommended for unconditional sale to the board at mv 5.346.604 this run (SELL Szwe8iw, which supersedes and reverses the timing of the closed Skm5o4c). He is an ap-47 body who is NOT in the fielded eleven and therefore contributes exactly zero points, he is mvt 2 with tfhmvt -55.813 and sheds roughly 143.000 to 215.000 of value per 21:00Z tick, and the one thing he was being held for — keeping 5-4-1 legal as a hedge against Guirassy being out for MD12 — died when Guirassy was confirmed fit on three dated sources (Wvy7vnl, re-confirmed this run from bvb.de 27.11.2026 and africasoccer.com 2026-11-27T14:29:44+01:00). Do not re-buy him on the strength of a cheap market value next to a Schalke starting place: he does start for Schalke, and that is precisely the trap the task prompt warns about, because his Kickbase scoring is poor (ph 3, 21, -24, 113) and the ap 47 is the honest number.",
-   "reversal": "Reverse ONLY if his ap recovers above 70 (i.e. above the ter Horst body he was never better than) across at least three consecutive completed matchdays, AND Georg is below 12 squad players and needs a cheap legal-formation filler, AND his mvt has turned to 1. A single high-scoring cameo does not qualify — that is the reverse form of the same trap. If Georg is simply short of bodies, prefer any fit starter with ap above 70 over re-buying Tanaka."
+   "why": "RECOMMENDED FOR SALE 2026-11-29T04:45Z under SELL S5loqjs at mv 5.089.592 back to the Kickbase board, before tonight's 21:00Z tick. Blocked so a later run cannot buy him back on the strength of a cheap mv next to an ever-present starter record. THE FACTS: ap 42 on ph newest-first [-9, 3, 21, -24, 113]; he is the UNPLACED twelfth man (no `lo` in get_lineup) and contributes ZERO fielded points; mvt 2 with tfhmvt -257.012 against a measured -3,263%/tick; purchase price 8.200.000 from mvgl against mv 5.089.592 = -38%. HE IS NOT BLOCKED ON FITNESS OR SELECTION AND NO FUTURE RUN MAY CITE THIS ENTRY AS EITHER: st 0, stl [], confirmed ever-present Schalke starter per Waaeq3q, the Asian Cup absence is dead per Wimz72e, and the dated sweep this run found nothing against him. He is blocked purely because he is the worst points-per-euro body in the squad and the market agrees with that reading.",
+   "reversal": "Reverse ONLY if ALL FOUR hold: (a) the squad is at TWELVE or more at that moment, so a re-buy is not the body that stands between Georg and the mgc 11 minimum, OR the squad is at 11 and he is needed to restore cover after a confirmed injury; (b) his ap is RE-BASED from MD12 onward above the weakest FIELDED body at that moment — today Doan at 77, which may not be Doan later — because the 113 in his history is a single score on an otherwise negative run and must not be allowed to carry the mean; (c) the ask is AT OR BELOW mv, since the board sale paid exactly mv and buying back above it is a guaranteed loss; and (d) his mvt has turned to 1 with positive tfhmvt, i.e. the market has stopped marking him down. Being cheap, and being a guaranteed starter who does not score, are NOT reversal conditions. A pure value FLIP on him is never blocked by this entry: fitness and selection do not enter the market-value tick, so an mvt-1 board row at prc = mv may be bid whenever the capital is spare and the expiry clears the lock."
   }
  ],
  "arithmetic": [
