@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "run": "2026-11-29T00:56Z",
+ "run": "2026-11-29T02:49Z",
  "league": "Bundesliga 26/27",
  "manager": "Georg",
  "matchday": {
@@ -14,8 +14,8 @@
   "balance": 376096,
   "floor": -50118843,
   "spending_power": 50494939,
-  "hours_to_lock": 138.56,
-  "exposure": "No leveraged position is open and the balance is positive. The recommended flip programme would deliberately open one: the bids are funded against spending power rather than cash, so winning them puts the balance well below zero until the flips are sold back. That is acceptable only because the lock is nearly six days away and each flip unwinds by an instant board sale at market value, which is immediate and carries no spread. The rule that governs it is unchanged and outranks everything else here — a negative balance at matchday start scores zero for the whole matchday, so every flip must be unwound to a non-negative balance with at least eleven players before the lock. Sell each one back the morning after the tick it was bought to capture; do not let a flip ride into a second tick, because the edge is a one-tick edge and the flag is re-rolled each time.",
+  "hours_to_lock": 136.68,
+  "exposure": "No leverage is open and no offer is outstanding. The balance is positive and every flip call in the ledger still shows no offer placed against it, which remains the standing execution gap: the ledger has measured that buy calls do get executed and flip calls never do, and the question of which bid rule governs a flip is still sitting with Georg unanswered. Any flip opened tonight would run the balance negative, but the matchday does not lock for well over five days, and the tick that pays for the trade lands tonight, so there is a wide margin to unwind to a non-negative balance and eleven players well before the lock. That risk is not live in this run.",
   "must_restore_by": "2026-12-04T19:30:00Z"
  },
  "counts": {
@@ -43,7 +43,7 @@
    "5-2-3 (needs 3 ATT)"
   ]
  },
- "binding_gap": "The binding gap is the attack, and it is a depth problem rather than a quality one. The two attackers are the two highest-scoring players in the squad, but there is no third, so an absence in that slot cannot be covered without dropping into a formation that fields a midfielder instead. The weakest body in the fielded eleven is a midfielder, and the cheapest upgrade available on the board improves him by a margin too small to be worth the capital. Nothing on the current board fixes the attacking gap at a sane price, so the gap stays open and the squad carries it into the lock.",
+ "binding_gap": "There is no binding gap. The squad fills a legal formation with a man to spare and sits comfortably clear of the under-eleven penalty. The real constraint is the opposite one: a large amount of spending power is sitting idle against a market that is offering no points upgrade, which is precisely the situation the flip mechanism exists to use.",
  "surplus": "",
  "run_kind": "scheduled",
  "cash_ceiling_before_md1": 50494939,
@@ -54,7 +54,7 @@
   "listings": 23,
   "cheapest": 500000,
   "cheapest_slot_filling": 500000,
-  "expiring_within_2h": 1
+  "expiring_within_2h": 4
  },
  "squad": [
   {
@@ -158,7 +158,7 @@
    "tag": "keep"
   },
   {
-   "name": "Dōan",
+   "name": "Doan",
    "pos": "MID",
    "club": "4",
    "mv": 12144838,
@@ -180,18 +180,18 @@
  ],
  "verdict": {
   "action": "none",
-  "headline": "Guirassy is fit.",
-  "headline_short": "Guirassy is fit.",
-  "detail": "Guirassy is fit. Dated news reverses the ledger's most recent finding on the squad's biggest asset, and that single correction is the run. The position is otherwise quiet: balance positive, no leverage, no open points call, and the matchday lock is almost six days away, so nothing is forced. The one real opportunity is a value trade — the board has thrown up more qualifying rising-value listings at once than spending power can cover, which has not happened before. Hold the squad, take the flips, and sell Tanaka only after tonight's Dortmund fixture confirms Guirassy actually played."
+  "headline": "Quiet run.",
+  "headline_short": "Quiet run.",
+  "detail": "Quiet run. No sell, no points buy, nothing newly injured, no leverage open. The only live edge is the flip slate the 00:45Z run already logged, and both of its legs re-measured intact this run. Tapsoba is the single best action on the board; Wimmer is the only one with a deadline inside two hours."
  },
  "sell": {
   "recommendation": "none",
-  "reason": "No sale this run, and that is a deliberate reversal of the direction the ledger was drifting. Tanaka is the obvious candidate — he is not in the fielded eleven, contributes nothing, and is bleeding value every tick. But he is also the only insurance against Guirassy being unavailable: with twelve bodies the squad can switch to five-four-one and put Tanaka's points in the hole; at eleven that formation does not exist and the slot scores zero. That hedge resolves itself tonight at no cost. Dortmund play at half past six in the evening UTC. The first run after full time reads whether Guirassy appeared; if he did, sell Tanaka to the board immediately and unconditionally. Waiting costs one tick of decay, which on this market buys well under a single fielded point.",
+  "reason": "Nothing to sell. The Muheim sale that the ledger carried as a standing gate has settled and he is gone from the squad, which is why no SELL call is open any more. Every remaining player is either in the eleven or, in Tanaka's case, too cheap and too marginal to be worth the transaction. Selling anyone now would drop the squad to eleven with no replacement lined up, and the ledger's own rule is that a sale which breaks a fillable formation has to name the replacement that lands first.",
   "standing": []
  },
  "buy": {
   "recommendation": "none",
-  "reason": "Nothing to buy for points. The board is thin: almost every listing sits below the weakest body already in the fielded eleven, and the two that do not are either flagged unfit or priced absurdly. Tietz is the only genuine upgrade and he is logged as an AVOID — the merit is real and the arithmetic still kills it. He is a manager ask priced above the measured manager-ask clearing band, he costs roughly ten times per fielded point what every good buy in this ledger has cost, and above all he is unfundable: with cash near zero the purchase opens a leveraged position that can only be closed by selling a player out of the fielded eleven, which costs more than the buy delivers. He is killed on funding and price, not on merit, and the next run should not re-derive the merit case and talk itself into it.",
+  "reason": "No points buy earns its price this run. The board's only genuine quality is Tietz at ap 110, but he is a striker and a manager ask at +5,90% over market value, and a third striker never reaches the pitch in 5-3-2 behind Gregoritsch on 124 and Guirassy on 126. Tapsoba at ap 90 would displace ter Horst on 87 for a marginal few points at a price near twenty-five million, which is a poor points trade even though it is the best flip on the board; the ledger is explicit that bid-at-market-value is a flip rule and must not be carried into a points buy. Nothing on the board beats Doan on 77 in midfield or Deman on 84 in defence by enough to matter. Knauff on 79 is the closest thing to an upgrade and the gap is noise.",
   "standing": [],
   "killed_this_run": [
    {
@@ -307,11 +307,11 @@
  "movers": {
   "recommendation": "none",
   "window": "open",
-  "reason": "The flip window is wide open — the lock is nearly six days out, and the next value tick lands tonight. The measured edge is intact and if anything stronger than the baseline: rising-flagged players overwhelmingly rise again at the next tick, falling-flagged ones overwhelmingly fall, and selling back to the board pays exactly market value with no spread. The trade is unchanged: bid EXACTLY market value on a rising Kickbase board listing and never raise. Win and you capture the tick; lose and it costs nothing. Chasing a contested listing upward destroys the edge. What is new is that for the first time the programme is capital-constrained — eight listings qualify at once and they do not all fit inside spending power, so the set has to be cut. The recommendation is to skip the single largest line, which alone absorbs about half of spending power for a weaker momentum reading than the smaller listings, and bid the remaining seven; that keeps meaningful headroom for anything new before the lock. The expected-value-maximising alternative is to take the big line plus the next three and skip the tail. Bidding all eight is not available. None of these touches the fielded eleven, none needs a starter check because fitness does not enter the tick, and each unwinds by an instant board sale after the tick it was bought for. Two caveats to state once more: Georg has still not resolved whether Kickbase caps squad size, and this is the first run where that would actually bind, since winning the full set would take the squad close to twenty. And the edge remains measured in one league over one period — it has not decayed yet despite heavy flipping by rivals, but it will if they crowd in.",
+  "reason": "Six board rows qualify: a Kickbase listing with no manager behind it, asking exactly market value, flagged rising, and resolving before tonight's tick. Ranked the way the ledger insists rather than the way the task prompt says, by market value times drift times the measured probability a bid at exactly market value actually wins in that appearance-points cohort, Tapsoba leads clearly, then Moore, Burke, Honorat, Wimmer and Kemlein. Tapsoba leads despite having the worst win probability of the six, purely on size. Bid exactly market value on each and never raise; losing an auction costs nothing, while chasing one contested row into the high clearing band wipes out ten good flips. Onyedika and Knauff both resolve after tonight's tick, so they are deferred rather than dead: they re-base to tomorrow's market value and get judged again on their fresh flag. Two things have still not been settled and both bound how far this can be pushed: whether Kickbase caps squad size, which would cap how many flips can run at once, and the fact that the edge is measured in one league over one period and will decay if rivals crowd in. On that second point the news is good this run.",
   "candidates": []
  },
  "fitness": {
-  "sweep": "Clean sweep, with one important correction. Guirassy is fit: he is back in the Dortmund squad after a thigh strain, made his comeback in the Champions League at Arsenal, is named in the probable eleven by two dated sources, and appears on no injury table. The reason previous runs read him as still out is worth remembering — Kickbase's performance log holds Bundesliga matchdays only, so a European comeback is invisible in it, and a gap there looked identical to a continuing absence. No run should settle an availability question from Kickbase internals alone again; it needs a dated external source. Beyond that, no squad player is newly injured, suspended or benched, and no squad player has dated news suggesting he may leave the league.",
+  "sweep": "No squad player carries a Kickbase injury flag and none picked up dated news this run. Guirassy is confirmed fit and back in the eleven, the ledger having reversed its earlier out call on the evidence that he played twenty-six minutes at Arsenal and trained fully before the weekend; whether he starts tonight against Schalke was left open by Kovac at the presser and no current info was found either way, which is moot because MD11 is already locked. The flip candidates were deliberately not starter-checked: fitness does not enter the daily market-value tick, and the transfer window has been shut since September, so the might-he-leave-the-league leg of the flip check is dead until January.",
   "all_clear": true,
   "newly_flagged": [],
   "caveat": "",
